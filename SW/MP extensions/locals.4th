@@ -95,7 +95,7 @@ VARIABLE OLDLAST
     THEN
   REPEAT
   2DROP R> DROP
-  \ la dernière locale déclarée reçoit le sommet de pile : 0,S
+  \ la dernière locale déclarée reçoit le sommet de pile
   NLOC @ 0 ?DO  NLOC @ 1- I - 2*  I CELLS LOCXT + @ 1+ !  LOOP
   NLOC @ IF  $8E C, NLOC @ ,  ['] LOCINI COMPILE,  THEN
 ; IMMEDIATE RESTRICT
@@ -112,7 +112,6 @@ VARIABLE OLDLAST
 
 : DOES>   LOCACTIF? IF LOCFIN THEN  POSTPONE DOES> ; IMMEDIATE RESTRICT
 
-\ En cas d'erreur dans un :NONAME avec locales (voir limites)
 : LOCRESET ( -- )  LOCACTIF? IF OLDLAST @ LSTWAD ! THEN ;
 
 \ ; en dernier : toutes les définitions ci-dessus utilisent l'ancien.
